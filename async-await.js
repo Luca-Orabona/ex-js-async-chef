@@ -29,6 +29,8 @@
 //Esempio di output atteso con formattazione
 //Data di nascita dello chef: 15/06/1990
 
+import dayjs from "https://cdn.jsdelivr.net/npm/dayjs@1.11.13/+esm";
+
 
 async function fetchJASON(url) {
     const resp = await fetch(url);
@@ -58,7 +60,8 @@ const getChefBirthday = async (id) => {
 (async () => {
     try{
         const recipe = await getChefBirthday(1)
-        console.log(`La data di nascita dello chef è:`, recipe.user.birthDate);   
+        const dataFormattata = dayjs(`${recipe.user.birthDate}`).format('DD/MM/YYYY');
+        console.log(`La data di nascita dello chef è:`, dataFormattata);   
     }catch(err){
         console.error("errore:", err);
     }finally{
