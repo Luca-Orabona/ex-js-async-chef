@@ -37,7 +37,19 @@ async function fetchJASON(url) {
 };
 
 const getChefBirthday = async (id) => {
-    const recipe = await fetchJASON(`https://dummyjson.com/recipes/${id}`);
+
+    let recipe;
+    try{
+       recipe = await fetchJASON(`https://dummyjson.com/recipes/${id}`);
+
+    }catch(err){
+        throw new Error(`Nessuna ricetta con id ${id} ottenuta`)
+    }
+
+    if(recipe.message){
+        throw new Error(recipe.message)
+    }
+
     const user = await fetchJASON(`https://dummyjson.com/users/${recipe.userId}`);
 
     return {...recipe, user};
@@ -48,7 +60,7 @@ const getChefBirthday = async (id) => {
         const recipe = await getChefBirthday(1)
         console.log(`La data di nascita dello chef è:`, recipe.user.birthDate);   
     }catch(err){
-        console.error("errore:", err.message);
+        console.error("errore:", err);
     }finally{
         console.log("operazione conclusa!");
     }
